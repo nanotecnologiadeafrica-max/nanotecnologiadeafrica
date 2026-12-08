@@ -1,0 +1,382 @@
+/* ==========================================================================
+   NFA — Animações, Transições & Movimento Orgânico
+   Apenas transform e opacity para máxima fluidez (60 fps)
+   Easing principal: cubic-bezier(0.22, 1, 0.36, 1)
+   ========================================================================== */
+
+/* ---------- View Transitions API entre páginas ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vt-fade-out 240ms var(--ease-nano) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-fade-in 320ms var(--ease-nano) both;
+}
+
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Entrada do Hero (Stagger) ---------- */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-bg-float {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  33% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  66% {
+    transform: scale(1.04) translate3d(1%, 0.7%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tech-aura-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+@keyframes tech-ring-cw {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes tech-ring-ccw {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@keyframes tech-scan-sweep {
+  0% {
+    opacity: 0;
+    transform: translateY(-20vh);
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(105vh);
+  }
+}
+
+@keyframes nano-scale-shrink {
+  0% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gradient-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+/* Elementos do hero animam em sequência */
+.hero-image {
+  animation:
+    hero-zoom 1.6s var(--ease-nano) both,
+    hero-bg-float 18s ease-in-out 1.6s infinite;
+  will-change: transform;
+}
+
+.hero-tech-aura {
+  animation: tech-aura-pulse 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-tech-ring--outer {
+  animation: tech-ring-cw 36s linear infinite;
+  will-change: transform;
+}
+
+.hero-tech-ring--inner {
+  animation: tech-ring-ccw 20s linear infinite;
+  will-change: transform;
+}
+
+.hero-scan-wave {
+  animation: tech-scan-sweep 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: hero-enter 720ms var(--ease-nano) both;
+  animation-delay: calc(var(--stagger, 0) * 100ms + 80ms);
+}
+
+.hero-eyebrow i {
+  animation: pulse-glow 2.8s ease-in-out infinite;
+}
+
+/* Brilho animado lento na palavra "invisível." */
+.hero-highlight {
+  display: inline-block;
+  background: linear-gradient(110deg, #32bbff 0%, #7ee8ff 40%, #087ce4 70%, #5cd0ff 100%);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: gradient-shimmer 7s ease-in-out infinite;
+}
+
+.nano-scale-pop {
+  display: inline-block;
+  animation: nano-scale-shrink 700ms var(--ease-nano) both;
+}
+
+/* ---------- Órbitas do Átomo ---------- */
+@keyframes orbit-spin-cw {
+  from {
+    transform: rotate(-30deg);
+  }
+  to {
+    transform: rotate(330deg);
+  }
+}
+
+@keyframes orbit-spin-ccw {
+  from {
+    transform: rotate(30deg);
+  }
+  to {
+    transform: rotate(-330deg);
+  }
+}
+
+@keyframes atom-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-one {
+  animation: orbit-spin-cw 22s linear infinite;
+}
+
+.orbit-two {
+  animation: orbit-spin-ccw 30s linear infinite;
+}
+
+.banner-atom svg,
+.heading-atom svg,
+.presentation-atom > svg {
+  animation: atom-spin 34s linear infinite;
+}
+
+/* ---------- Reveal no Scroll (IntersectionObserver) ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 620ms var(--ease-nano),
+    transform 620ms var(--ease-nano);
+  transition-delay: calc(var(--reveal-index, 0) * 90ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Quiz Feedback Animations ---------- */
+@keyframes quiz-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes quiz-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  45% {
+    transform: translateX(6px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+  85% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes panel-crossfade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.answers button.correct {
+  animation: quiz-pop 380ms var(--ease-nano) both;
+}
+
+.answers button.incorrect {
+  animation: quiz-shake 380ms var(--ease-nano) both;
+}
+
+.tab-panel.is-active {
+  animation: panel-crossfade 320ms var(--ease-nano) both;
+}
+
+.quiz-result-enter {
+  animation: hero-enter 520ms var(--ease-nano) both;
+}
+
+/* ---------- Transição do Ícone de Tema ---------- */
+.theme-toggle svg {
+  transition: transform 350ms var(--ease-nano), opacity 250ms ease;
+}
+
+.theme-toggle.is-switching svg {
+  transform: rotate(90deg) scale(0.75);
+  opacity: 0.35;
+}
+
+/* ---------- Acessibilidade: Movimento Reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-image,
+  .hero-tech-aura,
+  .hero-tech-ring,
+  .hero-scan-wave,
+  .hero-stagger,
+  .orbit-one,
+  .orbit-two,
+  .banner-atom svg,
+  .heading-atom svg,
+  .presentation-atom > svg,
+  .hero-highlight {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-tech-aura,
+  .hero-tech-ring,
+  .hero-scan-wave {
+    display: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: none !important;
+    transition: opacity 200ms ease !important;
+    transition-delay: 0ms !important;
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+  }
+
+  #hero-particles {
+    display: none !important;
+  }
+}

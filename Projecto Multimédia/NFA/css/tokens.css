@@ -1,0 +1,160 @@
+/* ==========================================================================
+   NFA — Design Tokens (Variáveis CSS)
+   Paleta, tipografia, espaçamentos, bordas, sombras e movimento
+   ========================================================================== */
+
+:root {
+  /* ---------- Tipografia ---------- */
+  --font-display: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* ---------- Escala Tipográfica ---------- */
+  --text-xs: 0.6875rem;   /* 11px */
+  --text-sm: 0.75rem;     /* 12px */
+  --text-base: 0.875rem;  /* 14px */
+  --text-md: 1rem;        /* 16px */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.625rem;    /* 26px */
+  --text-2xl: 2.25rem;    /* 36px */
+  --text-3xl: clamp(2.5rem, 5vw, 4.5rem);
+
+  /* ---------- Cores de Marca (Base) ---------- */
+  --color-navy: #061831;
+  --color-navy-deep: #031226;
+  --color-blue: #087ce4;
+  --color-blue-hover: #0066cc;
+  --color-blue-accessible: #0567c1;
+  --color-cyan: #32bbff;
+  --color-cyan-bright: #69cbff;
+  --color-success: #1a8a62;
+  --color-success-bg: #eaf9f0;
+  --color-danger: #c43e3e;
+  --color-danger-bg: #fff1f1;
+
+  /* ---------- Tema Claro (Padrão) ---------- */
+  --bg-page: #ffffff;
+  --bg-surface: #f4f7fb;
+  --bg-surface-alt: #f1f7fd;
+  --bg-surface-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #fbfdff;
+  --bg-pill: #eef6fd;
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --bg-header-solid: #ffffff;
+  --bg-hero: #031226;
+  --bg-footer: #06182f;
+  --bg-modal-backdrop: rgba(0, 19, 38, 0.74);
+
+  --text-primary: #102448;
+  --text-secondary: #5a667a;
+  --text-muted: #5f6c80;
+  --text-accent: #0567c1;
+  --text-accent-hover: #004990;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: #b5c4d6;
+  --text-on-accent: #ffffff;
+  --text-number-ghost: #8ebae0;
+
+  --border-color: #dde6f0;
+  --border-card: #e3e9ee;
+  --border-strong: #c9d6e4;
+  --border-on-dark: rgba(255, 255, 255, 0.14);
+
+  /* ---------- Overlays & Brilhos ---------- */
+  --hero-overlay:
+    linear-gradient(90deg, rgba(3, 19, 38, 0.98) 2%, rgba(3, 19, 38, 0.94) 22%, rgba(3, 19, 38, 0.68) 48%, rgba(3, 19, 38, 0.14) 78%),
+    linear-gradient(0deg, rgba(4, 23, 45, 0.96), transparent 38%);
+  --hero-overlay-mobile:
+    linear-gradient(90deg, rgba(3, 19, 38, 0.96), rgba(3, 19, 38, 0.62) 70%, rgba(3, 19, 38, 0.25)),
+    linear-gradient(0deg, rgba(4, 23, 45, 0.96), transparent 52%);
+  --card-image-shade: linear-gradient(0deg, rgba(3, 23, 43, 0.35), transparent 55%);
+  --card-glow: rgba(8, 124, 228, 0.11);
+  --focus-ring: #0a8be8;
+
+  /* ---------- Sombras ---------- */
+  --shadow-sm: 0 2px 10px rgba(16, 36, 72, 0.06);
+  --shadow-md: 0 12px 30px rgba(16, 36, 72, 0.08);
+  --shadow-lg: 0 20px 50px rgba(0, 27, 56, 0.14);
+  --shadow-modal: 0 30px 90px rgba(0, 0, 0, 0.28);
+  --shadow-btn: 0 6px 20px rgba(5, 103, 193, 0.22);
+
+  /* ---------- Espaçamentos & Layout ---------- */
+  --container-max: 1220px;
+  --container-gutter: clamp(20px, 4.5vw, 56px);
+  --header-height: 88px;
+  --header-height-mobile: 72px;
+  --section-py: clamp(52px, 6vw, 84px);
+
+  /* ---------- Raios ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* ---------- Movimento & Transições ---------- */
+  --ease-nano: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 320ms;
+  --duration-slow: 600ms;
+  --duration-hero: 800ms;
+  --theme-transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+/* ==========================================================================
+   Tema Escuro
+   ========================================================================== */
+[data-theme="dark"] {
+  --color-blue: #3b9cff;
+  --color-blue-hover: #5cd0ff;
+  --color-blue-accessible: #1f7ce0;
+  --color-cyan: #5cd0ff;
+  --color-cyan-bright: #7ee0ff;
+  --color-success: #34d399;
+  --color-success-bg: rgba(16, 185, 129, 0.14);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(239, 68, 68, 0.14);
+
+  --bg-page: #050d1c;
+  --bg-surface: #0b1a33;
+  --bg-surface-alt: #10223f;
+  --bg-surface-elevated: #10223f;
+  --bg-card: #0b1a33;
+  --bg-card-subtle: #10223f;
+  --bg-pill: rgba(59, 156, 255, 0.14);
+  --bg-header: rgba(5, 13, 28, 0.86);
+  --bg-header-solid: #050d1c;
+  --bg-hero: #030a17;
+  --bg-footer: #040a16;
+  --bg-modal-backdrop: rgba(2, 7, 16, 0.84);
+
+  --text-primary: #e8eef8;
+  --text-secondary: #9aa8bf;
+  --text-muted: #9aa8bf;
+  --text-accent: #5cd0ff;
+  --text-accent-hover: #8be0ff;
+  --text-on-dark: #e8eef8;
+  --text-on-dark-muted: #a6b7d0;
+  --text-on-accent: #041326;
+  --text-number-ghost: rgba(92, 208, 255, 0.35);
+
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-on-dark: rgba(255, 255, 255, 0.1);
+
+  --hero-overlay:
+    linear-gradient(90deg, rgba(3, 10, 23, 0.98) 2%, rgba(3, 10, 23, 0.92) 24%, rgba(3, 10, 23, 0.72) 50%, rgba(3, 10, 23, 0.26) 80%),
+    linear-gradient(0deg, rgba(5, 13, 28, 1), transparent 42%);
+  --hero-overlay-mobile:
+    linear-gradient(90deg, rgba(3, 10, 23, 0.96), rgba(3, 10, 23, 0.72) 72%, rgba(3, 10, 23, 0.35)),
+    linear-gradient(0deg, rgba(5, 13, 28, 1), transparent 55%);
+  --card-image-shade: linear-gradient(0deg, rgba(5, 13, 28, 0.65), transparent 60%);
+  --card-glow: rgba(92, 208, 255, 0.16);
+  --focus-ring: #5cd0ff;
+
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 22px 55px rgba(0, 0, 0, 0.55);
+  --shadow-modal: 0 32px 95px rgba(0, 0, 0, 0.7);
+  --shadow-btn: 0 6px 22px rgba(59, 156, 255, 0.25);
+}

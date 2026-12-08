@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#061831" />
+    <meta
+      name="description"
+      content="NFA — Nanotecnologia para o Futuro de África. Ciência, inovação e novas possibilidades para o nosso continente."
+    />
+    <title>NFA — Nanotecnologia para o Futuro de África</title>
+
+    <!-- Open Graph / SEO -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_AO" />
+    <meta property="og:title" content="NFA — Nanotecnologia para o Futuro de África" />
+    <meta
+      property="og:description"
+      content="Conectamos ciência, inovação e propósito para transformar grandes desafios em novas possibilidades para África."
+    />
+    <meta property="og:image" content="images/og-cover.jpg" />
+
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+
+    <!-- Script anti-flash do modo escuro antes de carregar o CSS -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("nfa-theme");
+          if (
+            t === "dark" ||
+            (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ) {
+            document.documentElement.setAttribute("data-theme", "dark");
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute("content", "#050d1c");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Fonts (Manrope & DM Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Folhas de estilo modulares -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#conteudo-principal">Saltar para o conteúdo principal</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="NFA — Página inicial">
+          <img src="images/nfa-logo.webp" alt="Logótipo da NFA" width="48" height="48" />
+          <span>
+            <strong>NFA<span class="brand-dot">.</span></strong>
+            <small>Nanotecnologia para<br />o Futuro de África</small>
+          </span>
+        </a>
+
+        <nav class="navigation" aria-label="Menu principal">
+          <div class="nav-item">
+            <div class="nav-control active">
+              <a href="index.html" aria-current="page">Início</a>
+              <button
+                type="button"
+                class="nav-chevron"
+                aria-label="Abrir submenu Início"
+                aria-expanded="false"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+              </button>
+            </div>
+            <div class="dropdown" hidden>
+              <a href="index.html#projeto">Apresentação do projeto <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+              <a href="index.html#nano">Introdução à nanotecnologia <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+            </div>
+          </div>
+
+          <div class="nav-item">
+            <div class="nav-control">
+              <a href="areas.html">Áreas de Aplicação</a>
+              <button
+                type="button"
+                class="nav-chevron"
+                aria-label="Abrir submenu Áreas de Aplicação"
+                aria-expanded="false"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+              </button>
+            </div>
+            <div class="dropdown" hidden>
+              <a href="areas.html#area-1">Medicina <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+              <a href="areas.html#area-2">Agricultura <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+              <a href="areas.html#area-3">Água e Energia <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+              <a href="areas.html#area-4">Indústria e Construção <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+              <a href="areas.html#area-5">Tecnologia da Informação <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+            </div>
+          </div>
+
+          <div class="nav-item">
+            <div class="nav-control">
+              <a href="galeria.html">Galeria</a>
+              <button
+                type="button"
+                class="nav-chevron"
+                aria-label="Abrir submenu Galeria"
+                aria-expanded="false"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+              </button>
+            </div>
+            <div class="dropdown" hidden>
+              <a href="galeria.html#videos">Vídeos <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+              <a href="galeria.html#imagens">Imagens <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+              <a href="galeria.html#curiosidades">Curiosidades <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+              <a href="galeria.html#quiz">Quiz <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+            </div>
+          </div>
+
+          <div class="nav-item">
+            <div class="nav-control">
+              <a href="sobre.html">Sobre Nós</a>
+              <button
+                type="button"
+                class="nav-chevron"
+                aria-label="Abrir submenu Sobre Nós"
+                aria-expanded="false"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+              </button>
+            </div>
+            <div class="dropdown" hidden>
+              <a href="sobre.html#objetivos">Objetivos do projeto <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+              <a href="sobre.html#equipa">Equipa <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></a>
+            </div>
+          </div>
+
+          <div class="mobile-theme-row">
+            <span>Aparência</span>
+            <button
+              type="button"
+              class="theme-toggle"
+              data-theme-toggle
+              aria-label="Mudar para modo escuro"
+              aria-pressed="false"
+            >
+              <span data-theme-icon></span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            data-theme-toggle
+            aria-label="Mudar para modo escuro"
+            aria-pressed="false"
+          >
+            <span data-theme-icon></span>
+          </button>
+
+          <button type="button" class="button contact-button" data-open="contact">
+            Vamos conversar
+            <svg class="diagonal" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-toggle"
+            aria-label="Abrir navegação"
+            aria-expanded="false"
+          >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <section class="hero">
+        <div class="hero-media-wrap" aria-hidden="true">
+          <img
+            class="hero-image"
+            src="images/nano-hero.webp"
+            alt="Estrutura molecular luminosa em tons de azul representando a escala nanométrica"
+            width="1376"
+            height="768"
+            fetchpriority="high"
+          />
+          <div class="hero-tech-aura"></div>
+          <div class="hero-tech-ring hero-tech-ring--outer"></div>
+          <div class="hero-tech-ring hero-tech-ring--inner"></div>
+          <div class="hero-scan-wave"></div>
+        </div>
+        <div class="hero-shade"></div>
+        <canvas id="hero-particles" aria-hidden="true"></canvas>
+
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <span class="eyebrow hero-eyebrow hero-stagger" style="--stagger: 0">
+              <i></i>PEQUENA ESCALA. POSSIBILIDADES INFINITAS.
+            </span>
+
+            <h1>
+              <span class="hero-stagger" style="--stagger: 1; display: block">O futuro de África</span>
+              <span class="hero-stagger" style="--stagger: 2; display: block">começa no</span>
+              <span class="hero-stagger" style="--stagger: 3; display: block">
+                <span class="hero-highlight">invisível.</span>
+              </span>
+            </h1>
+
+            <p class="hero-stagger" style="--stagger: 4">
+              Conectamos ciência, inovação e propósito para transformar<br class="desktop-break" />
+              grandes desafios em novas possibilidades para África.
+            </p>
+
+            <div class="hero-buttons hero-stagger" style="--stagger: 5">
+              <a class="button primary" href="areas.html">
+                Explore as aplicações
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+              </a>
+              <a class="button ghost" href="#projeto" data-scroll-play="nfa-reel">
+                <span class="play-circle">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" /></svg>
+                </span>
+                Conheça a NFA
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-bottom hero-stagger" style="--stagger: 6">
+            <div>
+              <strong><span class="nano-scale-pop">10<sup>−9</sup></span><span>m</span></strong>
+              <small>Uma nova dimensão de possibilidades</small>
+            </div>
+            <div>
+              <strong><span data-count="5">5</span><span>áreas</span></strong>
+              <small>Ciência aplicada à vida real</small>
+            </div>
+            <div>
+              <strong><span data-count="1">1</span><span>propósito</span></strong>
+              <small>Impulsionar o futuro de África</small>
+            </div>
+            <a class="explore-down" href="#aplicacoes">
+              CONTINUE A DESCOBRIR
+              <span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-side" aria-hidden="true">CIÊNCIA SEM FRONTEIRAS — IMPACTO SEM LIMITES</div>
+      </section>
+
+      <section class="section applications container" id="aplicacoes">
+        <div class="section-heading" data-reveal>
+          <div>
+            <span class="eyebrow"><span class="tiny-line"></span>ONDE A CIÊNCIA GANHA VIDA</span>
+            <h2>Pequena escala.<br class="mobile-break" /> <span>Grande impacto.</span></h2>
+          </div>
+          <a class="text-link" href="areas.html">
+            Todas as áreas de aplicação
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+          </a>
+        </div>
+
+        <p class="section-description" data-reveal>
+          Da saúde à energia, descubra como a nanotecnologia pode transformar o nosso dia a dia.
+        </p>
+
+        <div class="area-grid">
+          <button type="button" class="area-card" data-area="0" data-reveal style="--reveal-index: 0">
+            <div class="card-image image-0">
+              <img src="images/medicina.webp" alt="Nanotecnologia aplicada à Medicina" loading="lazy" width="736" height="736" />
+              <span class="card-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5c-3-3-6-1-8 1-2-2-5-4-8-1-5 5 2 11 8 16 6-5 13-11 8-16Z" /><path d="M3 12h5l2-3 3 6 2-3h6" /></svg>
+              </span>
+              <span class="card-number">01</span>
+            </div>
+            <div class="card-content">
+              <span class="micro">SAÚDE E BEM-ESTAR</span>
+              <h3>
+                Medicina
+                <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></span>
+              </h3>
+              <p>Pequenas partículas. Novas possibilidades para cuidar da vida.</p>
+            </div>
+          </button>
+
+          <button type="button" class="area-card" data-area="1" data-reveal style="--reveal-index: 1">
+            <div class="card-image image-1">
+              <img src="images/agricultura.webp" alt="Nanotecnologia aplicada à Agricultura" loading="lazy" width="768" height="1132" />
+              <span class="card-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3C8 2 1 8 5 16s16 2 15-13Z" /><path d="M3 21 15 9" /></svg>
+              </span>
+              <span class="card-number">02</span>
+            </div>
+            <div class="card-content">
+              <span class="micro">CULTIVAR O AMANHÃ</span>
+              <h3>
+                Agricultura
+                <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></span>
+              </h3>
+              <p>Mais eficiência no campo. Mais futuro para quem cultiva.</p>
+            </div>
+          </button>
+
+          <button type="button" class="area-card" data-area="2" data-reveal style="--reveal-index: 2">
+            <div class="card-image image-2">
+              <img src="images/agua-energia.webp" alt="Painéis solares e água potável limpa em África" loading="lazy" width="960" height="540" />
+              <span class="card-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2S4 10 4 15a8 8 0 0 0 16 0c0-5-8-13-8-13Z" /></svg>
+              </span>
+              <span class="card-number">03</span>
+            </div>
+            <div class="card-content">
+              <span class="micro">UM FUTURO SUSTENTÁVEL</span>
+              <h3>
+                Água e Energia
+                <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></span>
+              </h3>
+              <p>Água mais limpa e energia mais eficiente para as comunidades.</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="intro-section" id="projeto">
+        <div class="container intro-grid">
+          <div class="nfa-media-box" data-reveal style="--reveal-index: 0">
+            <div class="nfa-video-wrap is-vertical">
+              <video id="nfa-intro-video" controls preload="metadata">
+                <source src="media/nfa-reel-vertical.mp4#t=0.5" type="video/mp4" />
+                O seu navegador não suporta a reprodução de vídeo HTML5.
+              </video>
+            </div>
+            <div class="nfa-media-bar">
+              <span>
+                <span class="micro">APRESENTAÇÃO EM VÍDEO</span>
+                <strong>NFA — A ciência à escala nano em África</strong>
+              </span>
+              <a class="text-link" href="galeria.html#videos">
+                Ver mais vídeos
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="intro-copy" data-reveal style="--reveal-index: 1">
+            <span class="eyebrow">SOMOS A NFA</span>
+            <h2>Tecnologia de hoje.<br /><span>O futuro de um continente.</span></h2>
+            <p>
+              Acreditamos que o futuro de África não deve continuar a ser marcado pelos problemas do passado, mas pelas soluções que somos capazes de criar hoje. A NFA aproxima a nanotecnologia das pessoas e dos desafios reais do continente.
+            </p>
+            <p>
+              Queremos despertar a curiosidade, combater a distância em relação à ciência e inspirar uma nova geração a construir um futuro sustentável.
+            </p>
+            <a class="text-link" href="sobre.html">
+              Conheça o nosso propósito
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section nano-intro" id="nano">
+        <div data-reveal style="--reveal-index: 0">
+          <span class="eyebrow">VAMOS COMEÇAR PELO INÍCIO</span>
+          <h2>Afinal, o que é a<br /><span>nanotecnologia?</span></h2>
+          <p>
+            É a ciência e a tecnologia que exploram a matéria numa escala extremamente pequena: geralmente entre 1 e 100 nanómetros. Nessa dimensão, os materiais podem apresentar propriedades surpreendentes.
+          </p>
+          <p>
+            Para ter uma ideia: um fio de cabelo humano tem cerca de 80 000 nanómetros de espessura. Já convivemos diariamente com esta tecnologia em telemóveis, painéis solares, baterias e medicamentos.
+          </p>
+          <a class="text-link" href="galeria.html#curiosidades">
+            Descubra mais curiosidades
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+          </a>
+        </div>
+
+        <div class="nano-visual" data-reveal style="--reveal-index: 1">
+          <span class="micro">UM UNIVERSO DE POSSIBILIDADES</span>
+          <div class="orbit orbit-one" aria-hidden="true"></div>
+          <div class="orbit orbit-two" aria-hidden="true"></div>
+          <div class="nano-number">10<sup>−9</sup><span>METROS. INFINITAS POSSIBILIDADES.</span></div>
+          <span class="visual-bottom">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)" /><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)" /><circle cx="12" cy="12" r="1.5" /></svg>
+            A transformação começa no essencial.
+          </span>
+        </div>
+      </section>
+
+      <section class="container quiz-banner" data-reveal>
+        <div class="banner-atom" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)" /><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)" /><circle cx="12" cy="12" r="1.5" /></svg>
+        </div>
+        <div>
+          <span class="eyebrow">A CURIOSIDADE É O PRIMEIRO PASSO</span>
+          <h2>Quanto sabe sobre o mundo nano?</h2>
+          <p>Teste os seus conhecimentos no nosso quiz interativo e descubra algo novo.</p>
+        </div>
+        <a class="button primary" href="galeria.html#quiz">
+          Aceitar o desafio
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-top">
+        <div>
+          <a class="brand footer-brand" href="index.html" aria-label="NFA — Página inicial">
+            <img src="images/nfa-logo.webp" alt="Logótipo da NFA" width="48" height="48" loading="lazy" />
+            <span>
+              <strong>NFA<span class="brand-dot">.</span></strong>
+              <small>Nanotecnologia para<br />o Futuro de África</small>
+            </span>
+          </a>
+          <p>Pequena escala. Grandes transformações.<br />Um futuro com mais possibilidades para África.</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/profile.php?id=61596326303263" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://youtube.com/@nanotecnologiaparaofuturodeafr?si=IOMJjYzIRUgFNUPk" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://www.tiktok.com/@nfa_anotecnologia_f_afri?_r=1&_t=ZS-9BOxZqwnxga" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://www.instagram.com/nfa_nanotecnologia_fu_africa?rpxt=M3Rvd29zeXgwamp6" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <span>EXPLORE A NFA</span>
+          <a href="index.html">Início</a>
+          <a href="areas.html">Áreas de Aplicação</a>
+          <a href="galeria.html">Galeria</a>
+          <a href="sobre.html">Sobre Nós</a>
+        </div>
+
+        <div class="footer-contact">
+          <span>VAMOS CONSTRUIR O FUTURO?</span>
+          <a href="mailto:nanotecnologiadeafrica@gmail.com">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" /></svg>
+            nanotecnologiadeafrica@gmail.com
+          </a>
+          <a href="tel:+244943416995">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 4 1 1 5-3 2a15 15 0 0 0 6 6l2-3 5 1 1 4c-5 6-23-12-16-16Z" /></svg>
+            +244 943 416 995
+          </a>
+          <span class="africa-note">Universidade Católica de Angola — Sistemas Multimédia</span>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© <span class="year">2026</span> NFA — Nanotecnologia para o Futuro de África.</span>
+        <span>De África. Para o futuro.</span>
+      </div>
+    </footer>
+
+    <!-- Modal / Lightbox acessível -->
+    <div class="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true">
+        <button type="button" class="modal-close" aria-label="Fechar janela">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+        <div class="modal-content"></div>
+      </section>
+    </div>
+
+    <script src="js/theme.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
